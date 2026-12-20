@@ -1,0 +1,107 @@
+/* YaNA website: the site is laid out like a YaNA window, a sidebar and a page of blocks.
+   Colours are the app's own (WarmPalette.swift, AccentColor). System font only: nothing loads from elsewhere. */
+:root {
+  --page: #ffffff;
+  --sidebar: #f1efeb;
+  --text: #1f1e1c;
+  --secondary: #7a766f;
+  --divider: #ddd9d2;
+  --hover: #eae7e2;
+  --selected: #e1ddd6;
+  --accent: #4a73bc;
+  --due: #b8621b;
+  --due-fill: #f7e8da;
+  --tag-fill: #e4eaf5;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1c1b19;
+    --sidebar: #262421;
+    --text: #eceae6;
+    --secondary: #9c978f;
+    --divider: #3a3733;
+    --hover: #2f2c29;
+    --selected: #3d3a35;
+    --accent: #6fa0ec;
+    --due: #e9a061;
+    --due-fill: #3b2c1f;
+    --tag-fill: #26324a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 236px 1fr;
+  min-height: 100vh;
+  /* The sidebar's colour and edge run the full height of long pages, as in the app's window. */
+  background: linear-gradient(to right, var(--sidebar) 0 235px, var(--divider) 235px 236px, var(--page) 236px);
+}
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--page); padding: 6px 10px; z-index: 2; }
+
+/* Sidebar */
+nav.sidebar {
+  background: var(--sidebar);
+  padding: 28px 12px;
+  font-size: 14px;
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 20px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+nav.sidebar a.place { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav.sidebar a.place:hover { background: var(--hover); }
+nav.sidebar a.place[aria-current="page"] { background: var(--selected); font-weight: 600; }
+nav.sidebar a.place svg { width: 16px; height: 16px; flex: none; stroke: var(--secondary); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav.sidebar .lang { margin-top: auto; padding: 10px; color: var(--secondary); }
+nav.sidebar .lang a { color: var(--secondary); }
+
+/* Page */
+main { padding: 72px 48px 96px; }
+.page { max-width: 660px; margin: 0 auto; }
+.page-icon { width: 72px; height: 72px; border-radius: 16px; display: block; margin-bottom: 18px; }
+h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 6px; }
+.subtitle { font-size: 21px; color: var(--secondary); margin: 0 0 36px; }
+h2 { font-size: 22px; letter-spacing: -0.01em; margin: 44px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--divider); }
+h3 { font-size: 17px; margin: 26px 0 4px; }
+p { margin: 0 0 14px; }
+.small { font-size: 14px; color: var(--secondary); }
+address { font-style: normal; margin-bottom: 14px; }
+
+/* To-do blocks: the features, written the way YaNA shows them */
+ul.todos { list-style: none; padding: 0; margin: 6px 0 0; }
+ul.todos li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 5px 0; }
+ul.todos li::before {
+  content: ""; width: 16px; height: 16px; margin-top: 5px;
+  border: 1.5px solid var(--secondary); border-radius: 50%;
+}
+ul.todos li.done::before {
+  border-color: var(--accent); background: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+ul.todos li.done span.t { color: var(--secondary); }
+.chip { display: inline-block; font-size: 13px; line-height: 1; padding: 4px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.chip.due { color: var(--due); background: var(--due-fill); }
+.chip.tag { color: var(--accent); background: var(--tag-fill); }
+
+.callout { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 22px 0; }
+
+@media (max-width: 760px) {
+  body { display: block; background: var(--page); }
+  nav.sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px; border-right: 0; border-bottom: 1px solid var(--divider); gap: 4px; }
+  .brand { padding: 0 10px 0 4px; width: 100%; margin-bottom: 6px; }
+  nav.sidebar a.place svg { display: none; }
+  nav.sidebar .lang { margin: 0 0 0 auto; padding: 5px 10px; }
+  main { padding: 36px 20px 64px; }
+  h1 { font-size: 32px; }
+  .subtitle { font-size: 18px; }
+}
+@media print { nav.sidebar { display: none; } body { display: block; background: none; } }
